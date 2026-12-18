@@ -60,6 +60,10 @@ than 1000 inhabitants, one link per shortest route, road quality over length) to
 Try `python3 model_cretan_road_network.py` and follow the instructions, e.g.
 `python3 model_cretan_road_network.py circular`. It writes its plots to `images/`.
 
+## AI assistance
+The 2026 material (typeset editions, English translation, map, test script and code fixes) was
+prepared with the help of Claude (Anthropic) and reviewed by the author.
+
 ## Contact
 Questions, corrections or ideas: please [open an issue](https://github.com/mlliarm/the_road_network_of_crete/issues).
 
