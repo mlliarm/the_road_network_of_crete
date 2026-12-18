@@ -24,6 +24,9 @@ from typing import List, Tuple, Dict, Optional
 
 Graph = nx.classes.graph.Graph
 
+# Fixed seed, so that the random networks and the layouts can be reproduced.
+SEED = 2006
+
 def parse_edges(input_filename: str) -> List[Tuple[str, str]]:
     """
     Parses the edges into a pair and returns a list of pairs.
@@ -94,13 +97,13 @@ def draw_network(G: Graph, output_name: str, type_of_network: str=None) -> None:
     elif type_of_network == "circular":
         nx.draw_circular(G, with_labels = True)
     elif type_of_network == "random":
-        nx.draw_random(G, with_labels = True)
+        nx.draw(G, pos=nx.random_layout(G, seed=SEED), with_labels = True)
     elif type_of_network == "spectral":
-        nx.draw_random(G, with_labels = True)
+        nx.draw_spectral(G, with_labels = True)
     elif type_of_network == "kamada_kawai":
         nx.draw_kamada_kawai(G, with_labels = True)
     elif type_of_network == "spring":
-        nx.draw_spring(G, with_labels = True)
+        nx.draw(G, pos=nx.spring_layout(G, seed=SEED), with_labels = True)
     elif type_of_network == "shell":
         nx.draw_shell(G, with_labels = True)
     else:
@@ -123,7 +126,7 @@ def draw_ego_hub(G: Graph, output_name: str) -> None:
     # Create ego graph of main hub
     hub_ego = nx.ego_graph(G, largest_hub)
     # Draw graph
-    pos = nx.spring_layout(hub_ego)
+    pos = nx.spring_layout(hub_ego, seed=SEED)
     nx.draw(hub_ego, pos, node_color='b', node_size=300, with_labels=True)
     # Draw ego as large and red
     nx.draw_networkx_nodes(hub_ego, pos, nodelist=[largest_hub], node_size=300, node_color='r')
@@ -187,10 +190,11 @@ def calculate_average_degree(G: Graph) -> float:
         G (Graph): the input graph
 
     Returns:
-        avg_deg (float): the average degree of the graph
+        avg_deg (float): the average degree of the graph, 2K/N (every edge adds 1 to the
+                         degree of each of its two nodes)
     """
     N, K = G.order(), G.size()
-    avg_deg = float(K)/N
+    avg_deg = 2.0*K/N
     print("Nodes:",N)
     print("Edges:",K)
     print("Average degree:",avg_deg)
@@ -215,7 +219,7 @@ def draw_adjacency_matrix(G: Graph, output_name: str, node_order: list=None, par
     If partitions is specified, the same number of colors needs to be
     specified.
     """
-    adjacency_matrix = nx.to_numpy_matrix(G, dtype=bool, nodelist=node_order)
+    adjacency_matrix = nx.to_numpy_array(G, dtype=bool, nodelist=node_order)
 
     #Plot adjacency matrix in toned-down black and white
     fig = pyplot.figure(figsize=(5, 5)) # in inches
@@ -288,6 +292,25 @@ def plot_degree_distribution(G: Graph, output_name: str) -> None:
     plt.close()
 
 
+def describe_random_network(G_er: Graph, label: str) -> None:
+    """
+    Prints and plots the same quantities as for Crete, for an Erdos-Renyi random network.
+
+    Args:
+        G_er (Graph): the random network
+        label (string): used in the output file names, e.g. "matched" or "0.1"
+    """
+    draw_network(G_er, "erdos_renyi_" + label + "_", "circular")
+    calculate_average_degree(G_er)
+    create_histogram(nx.degree_histogram(G_er), "erdos_renyi_" + label + "_")
+    plot_degree_distribution(G_er, "Erdos-Renyi_" + label)
+    draw_adjacency_matrix(G_er, "Erdos-Renyi_" + label)
+    # A random network may be disconnected: the diameter is that of its largest component.
+    largest = G_er.subgraph(max(nx.connected_components(G_er), key=len))
+    print("Erdos-Renyi_" + label + " diameter (largest component): ",
+          nx.algorithms.distance_measures.diameter(largest))
+
+
 def main() -> Optional[list]:
     try:
         type_of_network = sys.argv[1]
@@ -312,7 +335,7 @@ def main() -> Optional[list]:
     clustering = nx.algorithms.clustering(G)
 
     # Printing info of graph
-    print(nx.info(G))
+    print(f"Graph with {G.number_of_nodes()} nodes and {G.number_of_edges()} edges")
 
     # Draw network
     draw_network(G, "crete", type_of_network)
@@ -349,35 +372,13 @@ def main() -> Optional[list]:
     # Find the biggest hub
     draw_ego_hub(G, "crete_")
 
-    # Creation of some random graphs
-    # Erdos Renyi
-    erdos_renyi_G1 = nx.erdos_renyi_graph(68,0.1)
-    draw_network(erdos_renyi_G1, "erdos_renyi_0.1_","circular")
-    avg_deg_ER = calculate_average_degree(erdos_renyi_G1)
-    dh_ER = nx.degree_histogram(erdos_renyi_G1)
-    create_histogram(dh_ER, "erdos_renyi_0.1_")
-    #print(dh_ER)
-    degrees_ER = degrees_per_node(erdos_renyi_G1)
-    #print(degrees_ER)
-    plot_degree_distribution(erdos_renyi_G1, "Erdos-Renyi_0.1")
-    draw_adjacency_matrix(erdos_renyi_G1, "Erdos-Renyi_0.1")
-    # Diameter
-    diameter_ER1 = nx.algorithms.distance_measures.diameter(erdos_renyi_G1)
-    print("Erdos-Renyi_0.1 diameter: ",diameter_ER1)
-
-    erdos_renyi_G2 = nx.erdos_renyi_graph(68,0.5)
-    draw_network(erdos_renyi_G2, "erdos_renyi_0.5_","circular")
-    avg_deg_ER2 = calculate_average_degree(erdos_renyi_G2)
-    dh_ER2 = nx.degree_histogram(erdos_renyi_G2)
-    create_histogram(dh_ER2, "erdos_renyi_0.5_")
-    #print(dh_ER2)
-    degrees_ER2 = degrees_per_node(erdos_renyi_G2)
-    #print(degrees_ER2)
-    plot_degree_distribution(erdos_renyi_G2, "Erdos-Renyi_0.5")
-    draw_adjacency_matrix(erdos_renyi_G2, "Erdos-Renyi_0.5")
-    # Diameter
-    diameter_ER2 = nx.algorithms.distance_measures.diameter(erdos_renyi_G2)
-    print("Erdos-Renyi_0.5 diameter: ",diameter_ER2)
+    # Creation of some random graphs (Erdos-Renyi)
+    # Same number of nodes and edges as Crete: the fair comparison.
+    N, M = G.number_of_nodes(), G.number_of_edges()
+    describe_random_network(nx.gnm_random_graph(N, M, seed=SEED), "matched")
+    # Linking probability 0.1, as in the 2006 report (a little denser than Crete).
+    describe_random_network(nx.erdos_renyi_graph(N, 0.1, seed=SEED), "0.1")
+    # For a test over many random networks, see random_network_test.py.
 
     # # Scale free directed graph
     # scale_free_G = nx.scale_free_graph(68)
