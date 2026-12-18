@@ -1,0 +1,5 @@
+# Code owners: GitHub requests a review from them on every pull request that changes
+# the files they own. See https://docs.github.com/articles/about-code-owners
+#
+# The whole repository: code, data, images and the report.
+* @mlliarm
