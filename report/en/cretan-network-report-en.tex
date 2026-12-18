@@ -1,0 +1,483 @@
+% English translation of "ΕΡΓΑΣΙΑ ΣΤΑ ΠΟΛΥΠΛΟΚΑ ΔΙΚΤΥΑ: Το οδικό δίκτυο της Κρήτης"
+% (Λιαρμακόπουλος Μιχαήλ, 2006). Greek proper names are transliterated to Latin script
+% with ELOT 743 (see tools/translit.py); the list of towns also gives them in Greek.
+% Compile with XeLaTeX:  xelatex cretan-network-report-en.tex  (twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[font=small]{caption}
+\usepackage{newfloat}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% "Grafima" (plot) has its own numbering, separate from "Schima" (figure), as in the original.
+\DeclareFloatingEnvironment[name=Plot,fileext=lop,placement=htbp]{plot}
+\captionsetup[figure]{labelfont=it}
+\captionsetup[plot]{labelfont=it}
+
+% Section numbering as in the original: "1)", "a)"
+\renewcommand{\thesection}{\arabic{section})}
+\renewcommand{\thesubsection}{\alph{subsection})}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Footnotes marked *1, *2, ... like the original
+\renewcommand{\thefootnote}{*\arabic{footnote}}
+
+\newcommand{\relcaption}[2]{\par\nobreak\vspace{-0.3\baselineskip}%
+  \begin{center}\small\textit{Relation #1:} #2\end{center}}
+\newcommand{\cref}[1]{\textsuperscript{\ref{#1}}}  % numeric reference marker as in the original
+
+\lstset{
+  language=[90]Fortran,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakindent=6em,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!65},
+  columns=fullflexible,
+  keepspaces=true,
+  extendedchars=true,
+  frame=single,
+  framesep=6pt,
+  xleftmargin=6pt, xrightmargin=6pt,
+}
+
+\hypersetup{
+  pdftitle={Project in Complex Networks: The road network of Kriti},
+  pdfauthor={Liarmakopoulos Michail},
+}
+
+\begin{document}
+
+% ===================================================================== title page
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\LARGE PROJECT IN COMPLEX NETWORKS:\par}
+\vspace{0.4cm}
+{\Large \underline{The road network of Kriti}\par}
+\vspace{0.8cm}
+{\large\textit{Liarmakopoulos Michail}, \href{mailto:ph2566@edu.physics.uoc.gr}{\texttt{ph2566@edu.physics.uoc.gr}}\par}
+\vspace{0.4cm}
+Spring Semester of the academic year 2005--2006\par
+\vspace{0.3cm}
+Professors: G.Neofotistos, G.Tsironis\par
+\vspace{1cm}
+\begin{minipage}{0.85\textwidth}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\end{minipage}
+\vfill
+29.9.2006, Irakleio Kritis
+\end{titlepage}
+
+% ===================================================================== 1
+\begin{center}
+\includegraphics[width=0.45\textwidth]{candia-map.png}
+\end{center}
+
+\section{Introduction}
+
+Initially, our curiosity about the structure of the road network of the city of Irakleio,
+and the comparison with some seemingly structured network (e.g.\ that of Patra), led us into
+this adventure, which was the project.
+
+Next, we thought of stepping further out of the microscopic system called Irakleio and
+looking at the prefecture and, why not, the whole of Kriti, which is what we finally chose.
+
+The aim of the project was, from the very beginning, mysterious and obscure. There seemed
+to be no meaning in what we were doing, and consequently we oscillated between zero and one.
+As the final aim of this initial study of this spatial network we decided on its
+optimization, which, however, we can only reach after first passing through many storms.
+
+That is, we hope that through understanding its basic properties we will be able to propose
+some changes, or the creation of some nodes or links, that will increase the flow of cars on
+the roads.
+
+Furthermore, we conjecture that, in order to improve the existing road network, new quality
+links must be created that will further join the existing nodes (large towns).
+
+In what follows we will do the above (study of the network), as well as compute various
+centrality measures for each node separately. Then a comparison will be made with three model
+networks, in order to raise more questions and, by extension, hypotheses, and to open
+new ---if I may be allowed the pun--- roads towards useful proposals and ideas.
+
+% ===================================================================== 2
+\section{Construction of the model}
+
+The criteria by which we separated the information that interested us from the information
+that was useless for this study were the following.
+
+\begin{itemize}
+  \item We extracted the data from the map «Kriti 1:200.000», Road Editions,
+        \url{http://www.road.gr/}
+  \item We chose \textit{urban settlements} with more than 1000 inhabitants (the largest urban
+        structures in my data source) \textit{as nodes} (nodes) and \textit{asphalt-paved roads}
+        \textit{as links} of the nodes (links).
+  \item Each link corresponds to the shortest route from town $i$ to town $j$.
+  \item Links that connect 2 towns $i$, $j$ with a length greater than the length of the route
+        through town $k$ are not counted.
+  \item We choose link quality over minimum route length (if the dilemma arises).
+\end{itemize}
+
+We did not accept the above uncritically or without the slightest reflection. The truth is
+that understanding the problem and, by extension, building a model based on assumptions that
+make sense was the largest and most important part of this project.
+
+Why we chose data from a map and not, say, from a database on the internet is not at all
+obvious. Research was done, but we could not find anything worthwhile. And googlemaps did not
+seem to us as practical as we had hoped from the start. So we turned to the immortal method of
+«pencil and paper».
+
+Our choice of the threshold on the size of the «towns» was based on the fact that we preferred
+to study the whole of Kriti approximately rather than a part of it in detail, and that is
+because, with the analogue database we had in our hands, this was the wiser choice. We also
+hope that the conclusions are not as inaccurate as they would have been had we also taken into
+account settlements with fewer than 1000 inhabitants (villages etc.).
+
+The reasoning behind the fourth assumption in order was the following. We tried to imagine how
+a driver travelling from a town A to a town B would think. In particular, in the case where he
+had the choice of also passing through a town C, or even a second town D, following a shorter
+route, or of going directly from A$\to$B following a long route. We thought, then, that what
+interests every person travelling by private car is to reach their destination as fast as
+possible\footnote{We did not take into account the share of drivers who are out for a drive
+and are in no hurry.}\textsuperscript{,}\cref{ref:gastner}. So we reduced the links between
+towns whose road distances were greater than 50\,km.
+
+Besides, most towns on the northern and southern side of Kriti are joined by the national road
+network, as is also seen in \textit{figure~\ref{fig:national}}:
+
+\begin{figure}[htbp]
+  \centering
+  % The original Figure 1 was a Lonely Planet map, which cannot be redistributed.
+  % This replacement is drawn from OpenStreetMap data by tools/crete_map.py.
+  \includegraphics[width=\textwidth]{crete-main-towns.pdf}
+  \caption{The main towns and the national road network of Kriti.\\
+    Map data © \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}
+    (ODbL), roads as of 2026. This map replaces the original Figure~1, a map by Lonely
+    Planet that cannot be redistributed.}
+  \label{fig:national}
+\end{figure}
+
+So we come to the last assumption. We considered that the travel time from town A to town B
+depends not only on the route \textit{but also on the quality of the link}. We then judged that
+\textit{quality} is more important than minimum length.
+\textbf{So, if someone finds themselves in the dilemma of choosing the long quality route
+A$\to$B$\to$C or the short non-quality route A$\to$C, we set as a principle that they will
+choose the long but quality route.} The \textbf{optimum}, of course, is to choose the short and
+quality routes, but if we kept only those, our network would be very poor in links.
+
+% ===================================================================== 3
+\section{The network of Kriti, and its characteristic quantities}
+
+\subsection{Nodes and links}
+
+The towns (nodes) that we took into account are \textit{68} and they are connected to each
+other by \textit{172} links.
+
+\subsection{Degree Distribution}
+
+\paragraph{A little theory}
+
+Newman et al\cref{ref:newman} defined the distribution of the degrees $p_k$ of a given node
+with $k$ links, and from \href{http://en.wikipedia.org/wiki/Degree_distribution}{wikipedia}
+we see that:
+\begin{equation*}
+  p(k) = \sum_{v\in V \,\mid\, \deg(v)=k} 1
+\end{equation*}
+\relcaption{1}{degree distribution}
+where $v$ is a link (vertex) in the set $V$ of the links of the graph, and $\deg(v)$ is the
+degree of the vertex $v$.
+
+It is, however, much more useful, for reasons mentioned by other researchers\cref{ref:newman},
+to use the cumulative distribution of the link degrees (cumulative degree distribution), which
+is given by relation~2:
+\begin{equation*}
+  P_k = \sum_{k'=k}^{\infty} p_{k'}
+\end{equation*}
+\relcaption{2}{cumulative degree distribution}
+where $P_k$ is the probability that the degree is greater than or equal to $k$.
+
+For our network we computed the cumulative \textit{degree distribution}, and compared it with
+the degree distribution of a \textit{random network} (with linking probability equal to 0.1),
+of a \textit{small world network} (with neighbourhood radius equal to 3 and rewiring
+probability 0.02) and with a \textit{preferential attachment network} (aka \textit{``Scale Free
+network''}, with number of new links per node equal to 3). It should be noted that all three
+networks mentioned above had a number of nodes equal to that of the road network of Kriti, and
+that they were created with the program \href{http://visone.info/}{visone}.
+
+Thus we obtained the following plots, which we will comment on below.
+
+\begin{plot}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{graph1-cumulative.png}
+  \caption{Cumulative distribution of the degree of each node, for 4 networks: road network of
+    Kriti, Random, Small World, Power Law.}
+  \label{plot:1}
+\end{plot}
+
+First of all, we observe that the distributions of the random network and of Kriti look fairly
+similar in shape.
+
+We also see how the values of $P(k)$ vary in the small world network. The probability that
+someone has degree ($k\le 5$) is equal to one. And as $k$ increases, the probability drops
+abruptly, and we reach zero for $k>7$.
+
+Finally, we observe that the behaviour of the power law network keeps some elements both of the
+small world distribution and of the smoothness of the Poisson.
+
+With a gaussian fit, what we said above is seen more clearly:
+
+\begin{plot}[htbp]
+  \centering
+  \begin{minipage}[c]{0.58\textwidth}
+    \includegraphics[width=\linewidth]{graph2-crt-rnd.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\textwidth}
+    \caption{Cumulative distribution for the network of Kriti (pCRT) and the Erdos-Renyi
+      random network (pRND). Let it be noted that the network of Kriti «fits» the Poisson
+      distribution less well than the random network ($\chi^2 = 1.5\times10^{-4}$,
+      $R^2=0.99737$ for the pCRT and $\chi^2 = 7.2\times10^{-5}$, $R^2=0.99888$ for the
+      pRND).}
+    \label{plot:2}
+  \end{minipage}
+
+  \vspace{0.8\baselineskip}
+  \begin{minipage}[c]{0.58\textwidth}
+    \includegraphics[width=\linewidth]{graph3-rnd-smw-prl.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\textwidth}
+    \caption{Cumulative distribution for the random, small world and scale free network
+      (pRND, pSMW, pPRL). We observe here better than in plot~\ref{plot:1} that indeed the
+      scale free network initially resembles the small world but then shows behaviour similar
+      to the random one. We made a gaussian fit for the random and the scale free network and
+      saw a difference of 4 orders of magnitude in $\chi^2$.}
+    \label{plot:3}
+  \end{minipage}
+
+  \vspace{0.4\baselineskip}
+  {\small(plots \ref{plot:2}, \ref{plot:3} are shown at a larger size in
+  appendix~A)}
+\end{plot}
+
+Some further questions concern the similarity of the distribution of the power law network
+with that of the random network. In the end, however, they are not related at all (and
+therefore visone's preferential attachment network generator was indeed creating scale free
+networks), which is seen in the following plot:
+
+\begin{plot}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{graph4-loglog.png}
+  \caption{Comparison of the distributions of the random (pRND) network and of the scale free
+    network (pPRL) to verify the correct functioning of visone. With the linear fit we made to
+    the pPRL we found that $R=-0.9663$, $\mathrm{Sd}=0.1514$ and
+    $\log(P)=0.4921-1.51632\log(k)$.\protect\footnotemark}
+  \label{plot:4}
+\end{plot}
+\footnotetext{Plot~1 was made with \href{http://www.gnuplot.info/}{gnuplot}, while 2, 3, 4 as
+well as their analysis with \href{http://www.originlab.com/}{Origin\textcopyright\ v.6.0}.}
+
+\subsection{We computed the following quantities concerning the nodes}
+
+\textit{Centrality measures:}
+\begin{itemize}
+  \item \textit{Betweenness centrality:}
+    \[ C_B(v) = \sum_{s\neq v\neq t\in V} \frac{\sigma_{st}(v)}{\sigma_{st}} \]
+  \item \textit{Closeness centrality:}
+    \[ C_C(v) = \frac{1}{\sum_{t\in V} d_G(v,t)}. \]
+  \item \textit{Pagerank:}
+    \[ PR(p_i) = \frac{1-d}{N} + d \sum_{p_j\in M(p_i)} \frac{PR(p_j)}{L(p_j)} \]
+\end{itemize}
+As well as the Hubs and degrees (of given vertex $v$) of the network of Kriti.
+
+Thus, with the help of \href{http://www.visone.info/}{visone}, we obtained the following:
+
+\begin{table}[H]
+  \centering
+  \caption*{\textit{Table 1a:} the nodes with the highest centrality}
+  \begin{tabular}{l*{6}{>{\centering\arraybackslash}p{1.4cm}}}
+    \toprule
+    \textbf{\#Rank:} & \multicolumn{2}{c}{1} & \multicolumn{2}{c}{2} & \multicolumn{2}{c}{3} \\
+    \midrule
+    Betweenness C. & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{30} & \multicolumn{2}{c}{42} \\
+    Closeness C.   & \multicolumn{2}{c}{30} & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{42} \\
+    Pagerank       & \multicolumn{2}{c}{52} & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{49} \\
+    \midrule[\heavyrulewidth]
+    \textbf{\#Rank} & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    Hubs   & 49 & 52 & 51 & 54 & 55 & 46 \\
+    Degree & 52 & 49 & 54 & 26 & 51 & 46 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.2\baselineskip}
+  \parbox{\textwidth}{And according to the correspondence between towns and node numbering
+  that we made at the beginning, we have:}
+  \vspace{0.8\baselineskip}
+
+  \caption*{\textit{Table 1b:} the towns with the highest centrality}
+  \small\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{l*{6}{c}}
+    \toprule
+    \textbf{\#Rank:} & \multicolumn{2}{c}{1} & \multicolumn{2}{c}{2} & \multicolumn{2}{c}{3} \\
+    \midrule
+    Betweenness C. & \multicolumn{2}{c}{Rethymno}    & \multicolumn{2}{c}{Perama}  & \multicolumn{2}{c}{Gazi} \\
+    Closeness C.   & \multicolumn{2}{c}{Perama}     & \multicolumn{2}{c}{Rethymno} & \multicolumn{2}{c}{Gazi} \\
+    Pagerank       & \multicolumn{2}{c}{Arkalochori} & \multicolumn{2}{c}{Rethymno} & \multicolumn{2}{c}{Pano Archanes} \\
+    \midrule[\heavyrulewidth]
+    \textbf{\#Rank} & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    Hubs   & Pano Archanes & Arkalochori   & Peza     & Kastelli & Episkopi & Irakleio \\
+    Degree & Arkalochori   & Pano Archanes & Kastelli & Rethymno  & Peza     & Irakleio \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Clusters}
+
+We used the program \href{http://www.analytictech.com/downloaduc6.htm}{UCinet} and, with the
+Newman-Girvan algorithm, we divided the graph of the road network of Kriti into 4, 5 and 6
+subgroups. We observed that for at least 4 clusters the network was somewhat reminiscent of the
+structure of Kriti by prefecture. So the question arose for us whether, and in which case, the
+clusters of the Newman-Girvan method divide our network in such a way that it corresponds to the
+subdivision of Kriti into prefectures. And, by extension, what the maximum agreement between
+the two ways of subdividing Kriti could be (prefectures vs.\ clusters by New-Gir).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\textwidth]{clusters.png}
+  \caption{The network of Kriti divided into 4 clusters}
+  \label{fig:clusters}
+\end{figure}
+
+% ===================================================================== 4
+\section{On the three networks RND, SMW, SF and centrality measures}
+
+We computed the above also for the following networks, in order to infer which nodes would be
+central in these cases and to see what would happen if the road network of Kriti had one of the
+following structures.
+\begin{itemize}
+  \item Random network
+  \item Small world
+  \item Preferential attachments (Scale Free)
+\end{itemize}
+It was more out of curiosity that we posed this question to ourselves, and now, a few days
+after the initial presentation, we recognise that it is not of major importance, so we do not
+present the results again here.\footnote{For the creation and export of the graphs of the
+Random, small world, preferential attachment networks and of the network of Kriti (see
+powerpoint) we used the software visone.}\textsuperscript{,}\footnote{The computations were
+done in Fortran77.}
+
+% ===================================================================== 5
+\section{Conclusions -- remarks}
+
+Just as every journey leaves you wiser at the end, even if you do not reach the destination you
+were aiming for, so we too learned quite a lot from this project.
+
+First of all, we learned to pose the right questions, and then we approach their answer by
+making a few reasonable assumptions. On these we based our model.
+
+Next, we showed that the cumulative distribution of the network of Kriti tends to the Poisson
+distribution, with a small deviation, and we compared it with that of a random network.
+
+Furthermore, we verified the correct functioning of visone, about which we had doubts,
+confirming the power law of scale free networks, in the case where $N=68$ and with a number of
+new links per node equal to 3.
+
+Then we computed the betweenness \& closeness centralities as well as the pagerank \& hubs of
+the network of Kriti. The fact that in our model Arkalochori had the largest Pagerank was not
+something that caused us particular confusion, since we expected a large pagerank at one of the
+nodes of the prefecture of Irakleio, because of their dense connectivity.
+
+The largest hubs were something that aroused our curiosity, and that is because we had not found
+anything corresponding on the web or on \href{http://arxiv.org/}{arxiv.org}. We learned that
+this concept is connected with the concept of «authorities», for which, however, we found for
+our network exactly the same values as for the hub, and therefore it is not at all asymmetric
+compared with the WWW\cref{ref:kleinberg}.
+
+% ===================================================================== 6
+\section{References}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+  \item\label{ref:newman} The structure and function of complex networks, M.\,E.\,J. Newman
+  \item\label{ref:albert} Albert, R., \& Barabasi, A.L. (2002). Statistical mechanics of complex
+        networks. Review of Modern Physics, vol.~74, pp.~47--97. (*)
+  \item\label{ref:kleinberg} Jon M. Kleinberg, ACM Computing Surveys 31(4), December 1999,
+        \url{http://www.acm.org/surveys/Formatting.html}. Copyright \textcopyright\ 1999 by the
+        Association for Computing Machinery, (link
+        \href{http://www.cs.brown.edu/memex/ACM_HypertextTestbed/papers/10.html}{here})
+  \item\label{ref:gastner} The spatial structure of networks, M.\,T. Gastner,
+        M.\,E.\,J. Newman, arXiv:cond-mat/0407680 v1.
+\end{enumerate}
+
+% ===================================================================== 7
+\clearpage
+\section{Appendix A: Plots}
+
+\begin{center}
+  \includegraphics[width=0.8\textwidth]{graph2-crt-rnd.png}\\[-0.3\baselineskip]
+  {\small\textit{Plot~\ref{plot:2}} (enlarged)}
+
+  \vspace{1.5\baselineskip}
+  \includegraphics[width=0.8\textwidth]{graph3-rnd-smw-prl.png}\\[-0.3\baselineskip]
+  {\small\textit{Plot~\ref{plot:3}} (enlarged)}
+\end{center}
+
+% ===================================================================== 8
+\clearpage
+\section{Appendix B: Fortran code}
+
+\begin{itemize}
+  \item To compute the degrees of the networks and construct the cumulative probability
+        distributions, we wrote the following code.
+\end{itemize}
+
+\lstinputlisting{code/degree.f}
+
+% ===================================================================== 9
+\clearpage
+\section{Appendix C: Data}
+
+\subsection{AdjacencyCrete.net}
+
+\input{data/vertices.tex}
+
+\input{data/edges.tex}
+
+\subsection{Data on the geographical distances between nodes}
+
+\begin{itemize}
+  \item in ready-made matrix form $d(i,j)$ for input into a program that will compute the
+        average path length, where the indices $i,j$ take values in the interval $[1,68]$.
+  \item the lengths are in km.
+\end{itemize}
+
+\input{data/distances.tex}
+
+\noindent\texttt{!\ \ \ \ endofdata}
+
+% ===================================================================== 10
+\section{Acknowledgements}
+
+To those who put up with me this summer (and all these years), to my parents who made me a human
+being, to my brother who teaches me how to think although he is younger, and to my chosen
+friends, male and female (you know who you are).
+
+Last but not least, to my professors, who gave me the opportunity, through the course, to
+measure myself against whatever demons I hide inside me. As well as for the useful help \&
+encouragement they were able to provide me in what was essentially a self-study course.
+
+\end{document}

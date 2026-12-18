@@ -1,0 +1,8 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.lop
+*.synctex.gz
+__pycache__/

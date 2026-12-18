@@ -1,0 +1,30 @@
+% Panel for Figure 1 of the Greek original (page 3 of ../cretan-network-report-el-2006.pdf):
+% the OpenStreetMap map of the main towns and roads of Crete, with a note on the original
+% Lonely Planet map, which cannot be redistributed. The page is exactly the size of the
+% figure's box in the PDF (371.2 x 266.3 pt). Build and put it into the PDF, from this folder:
+%
+%   xelatex panel.tex
+%   mutool run graft.js ../cretan-network-report-el-2006.pdf panel.pdf out.pdf
+%
+% The map is made by ../../en/tools/crete_map.py.
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\usepackage[paperwidth=371.2bp,paperheight=266.3bp,margin=0pt]{geometry}
+\usepackage{graphicx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{\fill}
+\includegraphics[width=\linewidth]{../../en/figures/crete-main-towns-el.pdf}\par
+\vspace{9bp}
+\centering
+\parbox{0.92\linewidth}{\centering\fontsize{7.6}{9.4}\selectfont
+  \textbf{Σημείωση (2026):} ο αρχικός χάρτης αυτού του σχήματος
+  (© Lonely Planet, \texttt{\small http://lonelyplanet.fr/\_img/lp\_maps/fr/crete/crete.gif})
+  δεν αναπαράγεται εδώ, γιατί δεν επιτρέπεται η αναδιανομή του.
+  Στη θέση του: οι κύριες πόλεις και το εθνικό οδικό δίκτυο της Κρήτης, όπως είναι το 2026.
+  Δεδομένα χάρτη © OpenStreetMap contributors (ODbL).\par}
+\vspace*{\fill}
+\end{document}
