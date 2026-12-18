@@ -15,6 +15,7 @@ Fortran 77, visone, UCINET, gnuplot and Origin 6.0. The Python code in this repo
 | Path | What it is |
 |---|---|
 | [`el/cretan-network-report-el-2006.pdf`](el/cretan-network-report-el-2006.pdf) | The original report in Greek (21 pages). Unchanged, except that Figure 1 (© Lonely Planet) is replaced by an OpenStreetMap map of the main towns and roads, with a note that links to the original image. |
+| [`el/cretan-network-report-el.pdf`](el/cretan-network-report-el.pdf) | The same Greek text, typeset in LaTeX like the English translation, with only typos corrected ([errata](ERRATA.md), sections C and D). Source: `el/cretan-network-report-el.tex`. |
 | [`en/cretan-network-report-en.pdf`](en/cretan-network-report-en.pdf) | English translation, typeset in LaTeX. Greek names are transliterated to Latin script (ELOT 743: Κρήτη → Kriti, Ηράκλειο → Irakleio, Χανιά → Chania). The list of towns also gives each name in Greek, as in the clusters figure and in [`../data/`](../data). |
 | [`en/translation-direct.md`](en/translation-direct.md) | Sentence-by-sentence translation that follows the original page by page, typos included. |
 | [`ERRATA.md`](ERRATA.md) | Known issues in the original: the number of links, gaps between the edge and distance lists, a Fortran bug, and typos. |
@@ -42,14 +43,20 @@ same 200 edge lines (183 distinct edges) and the same 175 distances. They were d
 hand in 2006 from the Road Editions 1:200,000 map of Crete. See [`ERRATA.md`](ERRATA.md)
 before using the distances.
 
-## Building the English PDF
+## Building the PDFs
 
-You need XeLaTeX and the fonts *Linux Libertine O* and *DejaVu Sans Mono*.
+You need XeLaTeX (with polyglossia, for the Greek edition) and the fonts
+*Linux Libertine O* and *DejaVu Sans Mono*.
 
 ```sh
 cd en
 xelatex cretan-network-report-en.tex && xelatex cretan-network-report-en.tex
+cd ../el
+xelatex cretan-network-report-el.tex && xelatex cretan-network-report-el.tex
 ```
+
+The Greek edition uses the figures, Fortran code and numeric data of `en/`; only its list
+of towns (`el/data/vertices.tex`) is its own.
 
 Figure 1 is `en/figures/crete-main-towns.pdf`, drawn by `en/tools/crete_map.py`; see its
 header for how to download the data and rebuild it. `en/tools/translit.py` holds the ELOT 743

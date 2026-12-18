@@ -2,7 +2,8 @@
 
 These issues were found in 2026 while translating the report. The original
 Greek PDF and the direct translation (`en/translation-direct.md`) are left as they were.
-The typeset English translation fixes only the typographical errors (section C). The content
+The typeset English translation and the typeset Greek edition fix only the typographical
+errors (sections C and D). The content
 issues in sections A and B are kept there too, so that they match the original.
 
 ## A. Data
@@ -32,7 +33,7 @@ issues in sections A and B are kept there too, so that they match the original.
    before it is summed (`real*8 sum1`, then `sum1=sum1+NK(i)`). The result depends on
    whatever value the compiler leaves in it. Add `sum1=0.d0` before the loop.
 
-## C. Typographical (corrected in the English LaTeX translation)
+## C. Typographical (corrected in the English translation and the Greek edition)
 
 | Original | Correct |
 |---|---|
@@ -45,3 +46,24 @@ issues in sections A and B are kept there too, so that they match the original.
 | deg(V) | deg(v) |
 | arXiv:cond-mat\0407680 | arXiv:cond-mat/0407680 |
 | "Kάντανος" (Latin K; also in `../data/crt_vertices_names.txt`) | "Κάντανος" |
+
+## D. Greek typos (corrected in the typeset Greek edition)
+
+Besides those in section C, the typeset Greek edition (`el/cretan-network-report-el.pdf`)
+corrects these errors in the Greek text. Grammar and style are left as in the original.
+
+| Original | Correct |
+|---|---|
+| μας έμπασε στην σε αυτή την περιπέτεια (doubled word) | μας έμπασε σε αυτή την περιπέτεια |
+| διαχώρισαμε (accent) | διαχωρίσαμε |
+| αρκετα (missing accent) | αρκετά |
+| To, σύνολo, με to hub, H γραφική (Latin T, o, H in Greek words) | Το, σύνολο, με το hub, Η γραφική |
+| ΑdjacencyCrete.net (Greek capital Α) | AdjacencyCrete.net |
+| Παράρτημα B (Latin B) | Παράρτημα Β |
+| από την ΑΒ, ΑΒΓ, ΑΓ (arrows lost) | Α→Β, Α→Β→Γ, Α→Γ |
+| προ-τείνουμε, συν-δέσεις (manual line-break hyphens) | προτείνουμε, συνδέσεις |
+| τον ακόλουθα κώδικα | τον ακόλουθο κώδικα |
+| μου΄δωσαν (tonos instead of apostrophe) | μου ’δωσαν |
+| missing full stop after «συνδεσιμότητάς τους» | added |
+
+Spacing is also normalised, e.g. «κόμβους(nodes)» → «κόμβους (nodes)», «50km» → «50 km».

@@ -34,7 +34,7 @@ probability 0.1 as in the 2006 report (`*0.1*`). The random networks use a fixed
 This project started as a 2006 study for the *Complex Networks* course of the Department of
 Physics, University of Crete. That study was written in Greek and computed in Fortran 77 and
 visone. The report is in [`report/`](report/), together with:
-* the original Greek PDF,
+* the original Greek PDF, and the same text typeset in LaTeX,
 * an English translation typeset in LaTeX (names in Latin script, with the Greek in the list of towns),
 * a list of [errata](report/ERRATA.md).
 

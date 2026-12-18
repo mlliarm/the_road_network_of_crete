@@ -1,0 +1,494 @@
+% «ΕΡΓΑΣΙΑ ΣΤΑ ΠΟΛΥΠΛΟΚΑ ΔΙΚΤΥΑ: Το οδικό δίκτυο της Κρήτης» (Λιαρμακόπουλος Μιχαήλ, 2006).
+% Typeset edition of the Greek original (cretan-network-report-el-2006.pdf, OpenOffice Writer).
+% The text is the original; only typographical errors are corrected (see ../ERRATA.md).
+% Figures, Fortran code and numeric data are shared with the English edition in ../en/.
+% Compile with XeLaTeX:  xelatex cretan-network-report-el.tex  (twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage[variant=monotonic]{greek}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[font=small]{caption}
+\usepackage{newfloat}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../en/figures/}}
+\setlength{\emergencystretch}{1em}
+
+% «Γράφημα» (plot) has its own numbering, separate from «Σχήμα» (figure), as in the original.
+\DeclareFloatingEnvironment[name=Γράφημα,fileext=lop,placement=htbp]{plot}
+\captionsetup[figure]{labelfont=it,name=Σχήμα}
+\captionsetup[plot]{labelfont=it}
+
+% Section numbering as in the original: «1)», «α)»
+\newcommand{\grletter}[1]{\ifcase#1\or α\or β\or γ\or δ\or ε\or στ\fi}
+\renewcommand{\thesection}{\arabic{section})}
+\renewcommand{\thesubsection}{\grletter{\value{subsection}})}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Footnotes marked *1, *2, ... like the original
+\renewcommand{\thefootnote}{*\arabic{footnote}}
+
+\newcommand{\relcaption}[2]{\par\nobreak\vspace{-0.3\baselineskip}%
+  \begin{center}\small\textit{Σχέση #1:} #2\end{center}}
+\newcommand{\cref}[1]{\textsuperscript{\ref{#1}}}  % numeric reference marker as in the original
+
+\lstset{
+  language=[90]Fortran,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakindent=6em,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!65},
+  columns=fullflexible,
+  keepspaces=true,
+  extendedchars=true,
+  frame=single,
+  framesep=6pt,
+  xleftmargin=6pt, xrightmargin=6pt,
+}
+
+\hypersetup{
+  pdftitle={Εργασία στα πολύπλοκα δίκτυα: Το οδικό δίκτυο της Κρήτης},
+  pdfauthor={Λιαρμακόπουλος Μιχαήλ},
+  pdflang={el},
+}
+
+\begin{document}
+
+% ===================================================================== title page
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\LARGE ΕΡΓΑΣΙΑ ΣΤΑ ΠΟΛΥΠΛΟΚΑ ΔΙΚΤΥΑ:\par}
+\vspace{0.4cm}
+{\Large \underline{Το οδικό δίκτυο της Κρήτης}\par}
+\vspace{0.8cm}
+{\large\textit{Λιαρμακόπουλος Μιχαήλ}, \href{mailto:ph2566@edu.physics.uoc.gr}{\texttt{ph2566@edu.physics.uoc.gr}}\par}
+\vspace{0.4cm}
+Εαρινό Εξάμηνο ακαδημαϊκού έτους 2005--2006\par
+\vspace{0.3cm}
+Καθηγητές: Γ.~Νεοφώτιστος, Γ.~Τσιρώνης\par
+\vspace{1cm}
+\begin{minipage}{0.85\textwidth}
+\renewcommand{\contentsname}{Περιεχόμενα}
+\tableofcontents
+\end{minipage}
+\vfill
+29.9.2006, Ηράκλειο Κρήτης\par
+\vspace{0.8cm}
+{\footnotesize\color{black!60} Στοιχειοθετημένη έκδοση (2026) του πρωτότυπου κειμένου του 2006.
+Διορθώθηκαν μόνο τυπογραφικά λάθη (βλ.\ ERRATA.md).\par}
+\end{titlepage}
+
+% ===================================================================== 1
+\begin{center}
+\includegraphics[width=0.45\textwidth]{candia-map.png}
+\end{center}
+
+\section{Εισαγωγή}
+
+Αρχικά η περιέργειά μας για την δομή του οδικού δικτύου της πόλης του Ηρακλείου και η σύγκριση
+με κάποιο φαινομενικά δομημένο δίκτυο (πχ της Πάτρας) μας έμπασε σε αυτή την περιπέτεια, που
+ήταν η εργασία.
+
+Στην συνέχεια σκεφτήκαμε να βγούμε πιο έξω από το μικροσκοπικό σύστημα που λέγεται Ηράκλειο
+και να δούμε τον νομό και γιατί όχι ολάκερη τη Κρήτη, το οποίο και διαλέξαμε τελικώς.
+
+Ο σκοπός της εργασίας ήταν από την αρχή μυστηριώδης και σκοτεινός. Δεν φαινόταν να υπάρχει
+νόημα σε ότι κάναμε και συνεπώς ταλαντευόμασταν μεταξύ του μηδενός και της μονάδος. Ως τελικός
+σκοπός για την εναρκτήρια μελέτη αυτού του χωρικού δικτύου αποφασίσαμε να είναι η
+βελτιστοποίησή του, στον οποίο όμως για να φθάσουμε από πολλές φουρτούνες θα πρέπει να
+περάσομε πρώτα.
+
+Δηλαδή ελπίζουμε πως μέσω της κατανόησης των βασικών ιδιοτήτων του θα μπορέσουμε να
+προτείνουμε κάποιες αλλαγές, ή την δημιουργία κάποιων κόμβων ή και συνδέσεων που θα αυξήσουν
+την ροή των αυτοκινήτων στους δρόμους.
+
+Ακόμη, εικάζουμε ότι για την καλυτέρευση του υπάρχοντος οδικού δικτύου νέες ποιοτικές
+συνδέσεις επιβάλλεται να δημιουργηθούν που θα ενώνουν περαιτέρω τους υπάρχοντες κόμβους
+(μεγάλες πόλεις).
+
+Στην συνέχεια θα πράξουμε τα παραπάνω (μελέτη του δικτύου), καθώς και υπολογισμός διάφορων
+μέτρων κεντρικότητας για κάθε κόμβο χωριστά. Έπειτα σύγκριση θα γίνει με τρία πρότυπα δίκτυα
+για την δημιουργία περισσότερων προβληματισμών και κατ’ επέκταση υποθέσεων και για την
+διάνοιξη νέων ---ας μου επιτραπεί το λογοπαίγνιο--- δρόμων για χρήσιμες προτάσεις και ιδέες.
+
+% ===================================================================== 2
+\section{Κατασκευή του μοντέλου}
+
+Τα κριτήρια με τα οποία διαχωρίσαμε τις πληροφορίες που μας ενδιέφεραν από τις άχρηστες για
+αυτήν την μελέτη ήταν τα ακόλουθα.
+
+\begin{itemize}
+  \item Τα δεδομένα τα εξάγαμε από τον χάρτη «Κρήτη 1:200.000», Road Editions,
+        \url{http://www.road.gr/}
+  \item Επιλέξαμε \textit{αστικούς οικισμούς} με αριθμό κατοίκων μεγαλύτερο των 1000 (οι
+        μεγαλύτερες αστικές δομές της πηγής δεδομένων μου) \textit{για κόμβους} (nodes) και
+        \textit{ασφαλτοστρωμένους δρόμους} \textit{για συνδέσεις} των κόμβων (links).
+  \item Κάθε σύνδεση αντιστοιχεί στην ελάχιστη διαδρομή από την πόλη $i$ έως την πόλη $j$.
+  \item Links που συνδέουν 2 πόλεις $i$, $j$ με μήκος μεγαλύτερο από μήκος διαδρομής μέσω πόλης
+        $k$ δεν τα υπολογίζουμε.
+  \item Επιλέγουμε ποιότητα link έναντι ελαχίστου μήκους διαδρομής (αν τεθεί το δίλημμα).
+\end{itemize}
+
+Τα παραπάνω δεν τα δεχτήκαμε άκριτα ή χωρίς τον ελάχιστο προβληματισμό. Η αλήθεια είναι πως η
+κατανόηση του προβλήματος και κατ’ επέκταση η κατασκευή ενός μοντέλου βασισμένο σε υποθέσεις
+που έχουν νόημα ήταν το μεγαλύτερο και σημαντικότερο μέρος αυτής της εργασίας.
+
+Το γιατί επιλέξαμε δεδομένα από έναν χάρτη και όχι από μια βάση δεδομένων στο internet φερ’
+ειπείν δεν είναι καθόλου πρόδηλο. Έρευνα έγινε μα δεν μπορέσαμε να βρούμε κάτι αξιόλογο. Και το
+googlemaps δεν μας φάνηκε τόσο πρακτικό όσο ελπίζαμε εξ’ αρχής. Οπότε απευθυνθήκαμε στην
+αθάνατη μέθοδο του «χαρτί και μολύβι».
+
+Η επιλογή μας για το όριο στο μέγεθος των «πόλεων» βασίστηκε στο ότι προτιμήσαμε να
+μελετήσουμε ολόκληρη την Κρήτη προσεγγιστικά, παρά ένα μέρος της λεπτομερώς, και αυτό επειδή
+με την αναλογική βάση δεδομένων που είχαμε στα χέρια μας, κάτι τέτοιο ήταν σοφότερο. Επίσης
+ελπίζουμε τα συμπεράσματα να μην είναι τόσο ανακριβή όσο στην περίπτωση που λαμβάναμε υπόψιν
+και οικισμούς με κατοίκους λιγότερους των 1000 (χωριά κτλ).
+
+Η λογική για την τέταρτη κατά σειρά υπόθεση ήταν η ακόλουθη. Προσπαθήσαμε να φανταστούμε πώς
+θα σκεφτόταν ένας οδηγός που μετέβαινε από μια πόλη Α σε μια Β. Ειδικότερα στην περίπτωση που
+είχε την επιλογή να περάσει και από μία πόλη Γ ή και δεύτερη πόλη Δ, ακολουθώντας μια μικρότερη
+διαδρομή ή να πηγαίνοντας κατευθείαν από την Α$\to$Β ακολουθώντας μεγάλη διαδρομή. Σκεφτήκαμε
+λοιπόν, ότι αυτό που ενδιαφέρει κάθε άνθρωπο μετακινούμενο με ΙΧ είναι να φθάσει στον
+προορισμό του όσο πιο γρήγορα γίνεται\footnote{δεν λάβαμε υπόψη την μερίδα των οδηγών που
+βολτάρουν και δεν τους βιάζει ο χρόνος.}\textsuperscript{,}\cref{ref:gastner}. Έτσι
+ελαττώσαμε τις συνδέσεις μεταξύ πόλεων που απείχαν οδικές αποστάσεις μεγαλύτερες των 50\,km.
+
+Συν τοις άλλοις, οι περισσότερες πόλεις στα βόρεια και νότια πλευρά της Κρήτης ενώνονται με το
+εθνικό οδικό δίκτυο όπως φαίνεται και στο \textit{σχήμα~\ref{fig:national}}:
+
+\begin{figure}[htbp]
+  \centering
+  % The original Figure 1 was a Lonely Planet map, which cannot be redistributed.
+  % This replacement is drawn from OpenStreetMap data by ../en/tools/crete_map.py.
+  \includegraphics[width=\textwidth]{crete-main-towns-el.pdf}
+  \caption{Το Εθνικό οδικό δίκτυο της Κρήτης.\\
+    Δεδομένα χάρτη © \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}
+    (ODbL), οδικό δίκτυο του 2026. Ο χάρτης αυτός αντικαθιστά τον αρχικό χάρτη του σχήματος
+    (πηγή: Lonely Planet, \url{http://lonelyplanet.fr/_img/lp_maps/fr/crete/crete.gif}), που
+    δεν επιτρέπεται να αναδιανεμηθεί.}
+  \label{fig:national}
+\end{figure}
+
+Οπότε ερχόμαστε στην τελευταία υπόθεση. Θεωρήσαμε πως ο χρόνος μετάβασης από την πόλη Α στην
+πόλη Β εξαρτάται όχι μόνο από την διαδρομή \textit{αλλά και από την ποιότητα της σύνδεσης}.
+Κρίναμε εν τη συνεχεία πως η \textit{ποιότητα} είναι σημαντικότερη από το ελάχιστο μήκος.
+\textbf{Άρα, αν βρεθεί κάποιος στο δίλημμα να επιλέξει την ποιοτική μεγάλη διαδρομή
+Α$\to$Β$\to$Γ ή την μη ποιοτική μικρή διαδρομή Α$\to$Γ, θέσαμε ως αρχή ότι θα επιλέξει την
+μεγάλη αλλά ποιοτική διαδρομή.} Το \textbf{βέλτιστο} φυσικά είναι να επιλέξουμε τις μικρές και
+ποιοτικές διαδρομές, αλλά αν κρατούσαμε μόνο αυτές, το δίκτυό μας θα ήταν πολύ φτωχό από links.
+
+% ===================================================================== 3
+\section{Το δίκτυο της Κρήτης, και χαρακτηριστικά του μεγέθη}
+
+\subsection{Κόμβοι και συνδέσεις}
+
+Οι πόλεις (nodes) που λάβαμε υπόψη είναι \textit{68} και συνδέονται μεταξύ τους με
+\textit{172} links.
+
+\subsection{Degree Distribution}
+
+\paragraph{Ολίγη θεωρία}
+
+Οι Newman et al\cref{ref:newman} όρισαν την κατανομή των βαθμών συνδέσεων $p_k$ ενός δεδομένου
+κόμβου με $k$ links, και από την \href{http://en.wikipedia.org/wiki/Degree_distribution}{wikipedia}
+βλέπουμε ότι:
+\begin{equation*}
+  p(k) = \sum_{v\in V \,\mid\, \deg(v)=k} 1
+\end{equation*}
+\relcaption{1}{degree distribution}
+όπου $v$ είναι ένα link (vertex) στο σύνολο $V$ των συνδέσεων του γράφου, και $\deg(v)$ είναι ο
+βαθμός (degree) του vertex $v$.
+
+Είναι όμως πολύ πιο χρήσιμο για λόγους που αναφέρθηκαν από άλλους ερευνητές\cref{ref:newman} να
+χρησιμοποιήσουμε την αθροιστική κατανομή των βαθμών σύνδεσης των link (cumulative degree
+distribution) η οποία δίνεται από την σχέση~2:
+\begin{equation*}
+  P_k = \sum_{k'=k}^{\infty} p_{k'}
+\end{equation*}
+\relcaption{2}{cumulative degree distribution}
+όπου $P_k$ είναι η πιθανότητα ότι το degree είναι μεγαλύτερο ή ίσο του $k$.
+
+Για το δίκτυο μας υπολογίσαμε την αθροιστική \textit{degree distribution}, και την συγκρίναμε με
+το degree distribution ενός \textit{random network} (με πιθανότητα σύζευξης ίση με 0.1), ενός
+\textit{small world network} (με ακτίνα γειτονιάς ίση με 3 και πιθανότητα επανασύνδεσης 0.02)
+και με ενός \textit{preferential attachment network} (aka \textit{“Scale Free network”}, με
+αριθμό νέων link ανά κόμβο ίσο με 3). Να σημειωθεί πως και τα τρία δίκτυα που προαναφέραμε είχαν
+αριθμό κόμβων ίσο με αυτό του οδικού δικτύου της Κρήτης, και πως δημιουργήθηκαν με το πρόγραμμα
+\href{http://visone.info/}{visone}.
+
+Έτσι πήραμε τα ακόλουθα γραφήματα τα οποία θα σχολιάσουμε στην συνέχεια.
+
+\begin{plot}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{graph1-cumulative.png}
+  \caption{Αθροιστική κατανομή βαθμού σύνδεσης κάθε κόμβου, για 4 δίκτυα: οδικό Κρήτης,
+    Random, Small World, Power Law.}
+  \label{plot:1}
+\end{plot}
+
+Πρώτα από όλα παρατηρούμε πως οι κατανομές του τυχαίου δικτύου και της Κρήτης μοιάζουν αρκετά
+μορφολογικά.
+
+Ακόμη βλέπουμε πως κυμαίνονται οι τιμές του $P(k)$ στο small world δίκτυο. Η πιθανότητα κάποιος
+να έχει degree ($k\le 5$) είναι ίση με την μονάδα. Όταν μάλιστα αυξάνεται το $k$ τότε τόσο
+λιγοστεύει απότομα η πιθανότητα, και φθάνουμε στο μηδέν για $k>7$.
+
+Τέλος παρατηρούμε πως η συμπεριφορά του power law network διατηρεί μερικά στοιχεία και από την
+small world κατανομή, καθώς και από την ομαλότητα της Poisson.
+
+Με gaussian fit, φαίνονται καθαρότερα αυτά που είπαμε πιο πάνω:
+
+\begin{plot}[htbp]
+  \centering
+  \begin{minipage}[c]{0.58\textwidth}
+    \includegraphics[width=\linewidth]{graph2-crt-rnd.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\textwidth}
+    \caption{Αθροιστική κατανομή για το δίκτυο της Κρήτης (pCRT), το τυχαίο δίκτυο
+      Erdos-Renyi (pRND). Ας σημειωθεί πως το δίκτυο της Κρήτης «ταιριάζει» λιγότερο στην
+      κατανομή Poisson σε σχέση με το τυχαίο δίκτυο ($\chi^2 = 1.5\times10^{-4}$,
+      $R^2=0.99737$ για το pCRT και $\chi^2 = 7.2\times10^{-5}$, $R^2=0.99888$ για το
+      pRND).}
+    \label{plot:2}
+  \end{minipage}
+
+  \vspace{0.8\baselineskip}
+  \begin{minipage}[c]{0.58\textwidth}
+    \includegraphics[width=\linewidth]{graph3-rnd-smw-prl.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.38\textwidth}
+    \caption{Αθροιστική κατανομή για το τυχαίο, small world και scale free network (pRND,
+      pSMW, pPRL). Παρατηρούμε εδώ καλύτερα από το γράφημα~\ref{plot:1} ότι όντως το scale free
+      network μοιάζει αρχικά στο small world αλλά μετά παρουσιάζει συμπεριφορά παρόμοια με το
+      τυχαίο. Κάναμε gaussian fit για το τυχαίο και το scale free και είδαμε διαφορά 4 τάξεων
+      μεγέθους στο $\chi^2$.}
+    \label{plot:3}
+  \end{minipage}
+
+  \vspace{0.4\baselineskip}
+  {\small(οι γραφικές \ref{plot:2}, \ref{plot:3} βρίσκονται σε μεγαλύτερο μέγεθος στο
+  παράρτημα~Α)}
+\end{plot}
+
+Κάποιοι περαιτέρω προβληματισμοί είναι η ομοιότητα της κατανομής του power law network με αυτή
+του random network. Τελικώς όμως καμία η σχέση (και άρα η γεννήτρια Preferential attachment
+network του visone δημιουργούσε όντως scale free networks) το οποίο φαίνεται στο ακόλουθο
+γράφημα:
+
+\begin{plot}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{graph4-loglog.png}
+  \caption{Σύγκριση των κατανομών του τυχαίου (pRND) δικτύου και του scale free network (pPRL)
+    για εξακρίβωση της ορθής λειτουργίας του visone. Με το linear fit που κάναμε στο pPRL
+    βρήκαμε ότι $R=-0.9663$, $\mathrm{Sd}=0.1514$ και
+    $\log(P)=0.4921-1.51632\log(k)$.\protect\footnotemark}
+  \label{plot:4}
+\end{plot}
+\footnotetext{Η γραφική~1 έγινε με το \href{http://www.gnuplot.info/}{gnuplot}, ενώ οι 2, 3, 4
+καθώς και η ανάλυσή τους με το \href{http://www.originlab.com/}{Origin\textcopyright\ v.6.0}.}
+
+\subsection{Υπολογίσαμε τα ακόλουθα μεγέθη όσον αφορά τους κόμβους}
+
+\textit{Μέτρα κεντρικότητας:}
+\begin{itemize}
+  \item \textit{Betweenness centrality:}
+    \[ C_B(v) = \sum_{s\neq v\neq t\in V} \frac{\sigma_{st}(v)}{\sigma_{st}} \]
+  \item \textit{Closeness centrality:}
+    \[ C_C(v) = \frac{1}{\sum_{t\in V} d_G(v,t)}. \]
+  \item \textit{Pagerank:}
+    \[ PR(p_i) = \frac{1-d}{N} + d \sum_{p_j\in M(p_i)} \frac{PR(p_j)}{L(p_j)} \]
+\end{itemize}
+Καθώς τα Hubs και degrees (of given vertex $v$) του δικτύου της Κρήτης.
+
+Έτσι με την βοήθεια του \href{http://www.visone.info/}{visone} πήραμε τα ακόλουθα:
+
+\begin{table}[H]
+  \centering
+  \caption*{\textit{Πίνακας 1α:} οι κόμβοι με μεγαλύτερη κεντρικότητα}
+  \begin{tabular}{l*{6}{>{\centering\arraybackslash}p{1.4cm}}}
+    \toprule
+    \textbf{\#Rank:} & \multicolumn{2}{c}{1} & \multicolumn{2}{c}{2} & \multicolumn{2}{c}{3} \\
+    \midrule
+    Betweenness C. & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{30} & \multicolumn{2}{c}{42} \\
+    Closeness C.   & \multicolumn{2}{c}{30} & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{42} \\
+    Pagerank       & \multicolumn{2}{c}{52} & \multicolumn{2}{c}{26} & \multicolumn{2}{c}{49} \\
+    \midrule[\heavyrulewidth]
+    \textbf{\#Rank} & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    Hubs   & 49 & 52 & 51 & 54 & 55 & 46 \\
+    Degree & 52 & 49 & 54 & 26 & 51 & 46 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.2\baselineskip}
+  \parbox{\textwidth}{Και σύμφωνα με την αντιστοίχηση που κάναμε στην αρχή πόλεων και αρίθμησης
+  κόμβων έχουμε:}
+  \vspace{0.8\baselineskip}
+
+  \caption*{\textit{Πίνακας 1β:} οι πόλεις με μεγαλύτερη κεντρικότητα}
+  \small\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{l*{6}{c}}
+    \toprule
+    \textbf{\#Rank:} & \multicolumn{2}{c}{1} & \multicolumn{2}{c}{2} & \multicolumn{2}{c}{3} \\
+    \midrule
+    Betweenness C. & \multicolumn{2}{c}{Ρέθυμνο}    & \multicolumn{2}{c}{Πέραμα}  & \multicolumn{2}{c}{Γάζι} \\
+    Closeness C.   & \multicolumn{2}{c}{Πέραμα}     & \multicolumn{2}{c}{Ρέθυμνο} & \multicolumn{2}{c}{Γάζι} \\
+    Pagerank       & \multicolumn{2}{c}{Αρκαλοχώρι} & \multicolumn{2}{c}{Ρέθυμνο} & \multicolumn{2}{c}{Πάνω Αρχάνες} \\
+    \midrule[\heavyrulewidth]
+    \textbf{\#Rank} & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    Hubs   & Πάνω Αρχάνες & Αρκαλοχώρι   & Πεζά     & Καστέλλι & Επισκοπή & Ηράκλειο \\
+    Degree & Αρκαλοχώρι   & Πάνω Αρχάνες & Καστέλλι & Ρέθυμνο  & Πεζά     & Ηράκλειο \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Clusters}
+
+Χρησιμοποιήσαμε το πρόγραμμα \href{http://www.analytictech.com/downloaduc6.htm}{UCinet} και με
+τον αλγόριθμο Newman-Girvan χωρίσαμε το γράφημα του οδικού δικτύου της Κρήτης σε 4, 5 και 6
+υποομάδες. Παρατηρήσαμε ότι για το λιγότερο 4 clusters το δίκτυο θύμιζε λίγο την δομή της
+Κρήτης ανά νομούς. Μας δημιουργήθηκε η ερώτηση λοιπόν, αν και σε ποια περίπτωση τα clusters με
+την μέθοδο Newman-Girvan χωρίζουν το δίκτυό μας με τέτοιο τρόπο ώστε να αντιστοιχεί στην
+υποδιαίρεση την Κρήτης σε νομούς. Και κατ’ επέκταση ποια μπορεί να ’ναι η μέγιστη ταύτιση των
+δύο τρόπων υποδιαιρέσεων της Κρήτης (νομοί--clusters ανά New-Gir).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\textwidth]{clusters.png}
+  \caption{Το δίκτυο της Κρήτης χωρισμένο σε 4 clusters}
+  \label{fig:clusters}
+\end{figure}
+
+% ===================================================================== 4
+\section{Περί των τριών δικτύων RND, SMW, SF και centrality measures}
+
+Υπολογίσαμε τα παραπάνω και για τα ακόλουθα δίκτυα, για να συμπεράνουμε ποιοι κόμβοι θα ήταν
+κεντρικοί σε αυτές τις περιπτώσεις και για να δούμε τι θα συνέβαινε αν το οδικό δίκτυο της
+Κρήτης είχε κάποια από τις ακόλουθες δομές.
+\begin{itemize}
+  \item Random network
+  \item Small world
+  \item Preferential attachments (Scale Free)
+\end{itemize}
+Πιο πολύ από περιέργεια θέσαμε αυτό το ερώτημα στον εαυτό μας, και τώρα μερικές μέρες μετά την
+αρχική παρουσίαση αναγνωρίζουμε πως δεν είναι μείζονος σημασίας οπότε και δεν ξαναπαραθέτουμε
+τα αποτελέσματα εδώ.\footnote{για την δημιουργία και εξαγωγή των γράφων των Random, small world,
+preferential attachment και του δικτύου της Κρήτης (βλ.\ powerpoint) χρησιμοποιήσαμε το
+λογισμικό visone.}\textsuperscript{,}\footnote{οι υπολογισμοί έγιναν σε Fortran77.}
+
+% ===================================================================== 5
+\section{Συμπεράσματα -- παρατηρήσεις}
+
+Όπως κάθε ταξίδι σε αφήνει σοφότερο στο τέλος, ακόμη και αν δεν φθάσεις στον προορισμό που
+στόχευες, έτσι και εμείς αρκετά μάθαμε από αυτή την εργασία.
+
+Πρώτα από όλα μάθαμε να θέτουμε τα σωστά ερωτήματα, και στη συνέχεια προσεγγίζουμε την απάντησή
+τους κάνοντας μερικές λογικές υποθέσεις. Σε αυτές στηρίξαμε το μοντέλο μας.
+
+Έπειτα, δείξαμε πως η αθροιστική κατανομή του δικτύου της Κρήτης τείνει στην κατανομή Poisson,
+με μικρή απόκλιση και την συγκρίναμε με αυτή ενός τυχαίου δικτύου.
+
+Ακόμη, εξακριβώσαμε την ορθή λειτουργία του visone για το οποίο είχαμε αμφιβολίες,
+επιβεβαιώνοντας τον power law των scale free δικτύων, στην περίπτωση που $N=68$ και με αριθμό
+νέων link ανά κόμβο ίσο με 3.
+
+Έπειτα υπολογίσαμε τα betweenness \& closeness centralities καθώς και τα pagerank \& hubs του
+δικτύου της Κρήτης. Το ότι στο μοντέλο μας το Αρκαλοχώρι είχε μεγαλύτερο Pagerank δεν ήταν κάτι
+που μας προξένησε ιδιαίτερη σύγχυση, μιας και αναμέναμε μεγάλο pagerank σε κάποιο από τους
+κόμβους του νομού Ηρακλείου, εξαιτίας της πυκνής συνδεσιμότητάς τους.
+
+Τα μεγαλύτερα hubs ήταν κάτι που μας ερέθισε την περιέργεια και αυτό επειδή δεν είχαμε βρει κάτι
+αντίστοιχο στο δίκτυο ή στο \href{http://arxiv.org/}{arxiv.org}. Μάθαμε πως αυτή η έννοια
+συνδέεται με την έννοια «authorities» για την οποία όμως βρήκαμε για το δίκτυό μας ακριβώς τις
+ίδιες τιμές με το hub και άρα, δεν είναι καθόλου ασύμμετρο σε σχέση με το WWW\cref{ref:kleinberg}.
+
+% ===================================================================== 6
+\section{Αναφορές}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+  \item\label{ref:newman} The structure and function of complex networks, M.\,E.\,J. Newman
+  \item\label{ref:albert} Albert, R., \& Barabasi, A.L. (2002). Statistical mechanics of complex
+        networks. Review of Modern Physics, vol.~74, pp.~47--97. (*)
+  \item\label{ref:kleinberg} Jon M. Kleinberg, ACM Computing Surveys 31(4), December 1999,
+        \url{http://www.acm.org/surveys/Formatting.html}. Copyright \textcopyright\ 1999 by the
+        Association for Computing Machinery, (link
+        \href{http://www.cs.brown.edu/memex/ACM_HypertextTestbed/papers/10.html}{here})
+  \item\label{ref:gastner} The spatial structure of networks, M.\,T. Gastner,
+        M.\,E.\,J. Newman, arXiv:cond-mat/0407680 v1.
+\end{enumerate}
+
+% ===================================================================== 7
+\clearpage
+\section{Παράρτημα Α: Γραφικές}
+
+\begin{center}
+  \includegraphics[width=0.8\textwidth]{graph2-crt-rnd.png}\\[-0.3\baselineskip]
+  {\small\textit{Γράφημα~\ref{plot:2}} (σε μεγέθυνση)}
+
+  \vspace{1.5\baselineskip}
+  \includegraphics[width=0.8\textwidth]{graph3-rnd-smw-prl.png}\\[-0.3\baselineskip]
+  {\small\textit{Γράφημα~\ref{plot:3}} (σε μεγέθυνση)}
+\end{center}
+
+% ===================================================================== 8
+\clearpage
+\section{Παράρτημα Β: Κώδικας fortran}
+
+\begin{itemize}
+  \item Για τον υπολογισμό των degrees των δικτύων και την κατασκευή των αθροιστικών κατανομών
+        πιθανότητας γράψαμε τον ακόλουθο κώδικα.
+\end{itemize}
+
+\lstinputlisting{../en/code/degree.f}
+
+% ===================================================================== 9
+\clearpage
+\section{Παράρτημα Γ: Δεδομένα}
+
+\subsection{AdjacencyCrete.net}
+
+\input{data/vertices.tex}
+
+\input{../en/data/edges.tex}
+
+\subsection{Δεδομένα γεωγραφικών αποστάσεων μεταξύ κόμβων}
+
+\begin{itemize}
+  \item σε έτοιμη μορφή πίνακα $d(i,j)$ για εισαγωγή σε πρόγραμμα που θα υπολογίζει το average
+        path length, όπου οι δείκτες $i,j$ παίρνουν τιμές στο διάστημα $[1,68]$.
+  \item τα μήκη είναι σε km.
+\end{itemize}
+
+\input{../en/data/distances.tex}
+
+\noindent\texttt{!\ \ \ \ endofdata}
+
+% ===================================================================== 10
+\section{Ευχαριστίες}
+
+Όσους με άντεξαν αυτό το καλοκαίρι (και όλα αυτά τα χρόνια), τους γονείς μου που με κάμαν
+άνθρωπο, τον αδερφό μου που με μαθαίνει πώς να σκέφτομαι αν και μικρότερος, και τους/ις
+εκλεχτούς/ές φίλους/ες μου (ξέρετε ποιοι \& ποιες είστε).
+
+\textenglish{Last but not least}, τους καθηγητές μου που μου ’δωσαν την ευκαιρία μέσω του
+μαθήματος να αναμετρηθώ με όσους δαιμόνους κρύβω μέσα μου. Καθώς και χρήσιμη βοήθεια \&
+εμψύχωση που μπόρεσαν να μου παρέχουν σε ένα κατ’ ουσίαν μάθημα αυτομελέτης.
+
+\end{document}
