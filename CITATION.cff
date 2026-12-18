@@ -2,16 +2,23 @@ cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
 type: software
 title: "The Road Network of Crete"
+version: 1.0.0
+date-released: "2026-12-18"
 abstract: >-
   The road network of Crete modelled as a spatial graph of 68 towns, with an analysis of
   its degree distribution, centrality measures and community structure. The results are
-  compared with Erdős–Rényi, small-world and scale-free networks. Includes the original
-  2006 study (in Greek, with an English translation) and a Python reimplementation.
+  compared with Erdős–Rényi, small-world and scale-free networks: the degrees fit a Poisson
+  distribution, but the clustering, path lengths and assortativity show a spatial network,
+  not a random one. Includes the original 2006 study (in Greek, typeset in LaTeX, with an
+  English translation) and a Python reimplementation. The code is licensed under the GNU
+  AGPL v3; the report in report/ under CC BY 4.0, with the exceptions in report/LICENSE.
 authors:
   - family-names: Liarmakopoulos
     given-names: Michail
 repository-code: "https://github.com/mlliarm/the_road_network_of_crete"
-license: AGPL-3.0-only
+license:
+  - AGPL-3.0-only
+  - CC-BY-4.0
 keywords:
   - complex networks
   - spatial networks
