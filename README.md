@@ -44,6 +44,11 @@ inhabitants, the roads that connect them, and the road distances in km. It was d
 hand from the Road Editions 1:200,000 map. See [`report/README.md`](report/README.md#data-provenance)
 for how it was built, and [`report/ERRATA.md`](report/ERRATA.md) for known issues.
 
+The data is the author's own simplified model of the network, not a copy of the map: the towns,
+links and distances were chosen by applying the modelling rules of the report (towns with more
+than 1000 inhabitants, one link per shortest route, road quality over length) to the map
+«Κρήτη 1:200.000» (Road Editions). The files contain no map content beyond these facts.
+
 ## Dependencies
 * python3
 * networkx
@@ -54,6 +59,9 @@ for how it was built, and [`report/ERRATA.md`](report/ERRATA.md) for known issue
 ## Example run
 Try `python3 model_cretan_road_network.py` and follow the instructions, e.g.
 `python3 model_cretan_road_network.py circular`. It writes its plots to `images/`.
+
+## Contact
+Questions, corrections or ideas: please [open an issue](https://github.com/mlliarm/the_road_network_of_crete/issues).
 
 ## Licence
 The code is licensed under the [GNU AGPL v3](LICENSE). The report in `report/` is licensed
