@@ -16,7 +16,7 @@ Fortran 77, visone, UCINET, gnuplot and Origin 6.0. The Python code in this repo
 |---|---|
 | [`el/cretan-network-report-el-2006.pdf`](el/cretan-network-report-el-2006.pdf) | The original report in Greek (21 pages). Unchanged, except that Figure 1 (© Lonely Planet) is replaced by an OpenStreetMap map of the main towns and roads, with a note that links to the original image. |
 | [`el/cretan-network-report-el.pdf`](el/cretan-network-report-el.pdf) | The same Greek text, typeset in LaTeX like the English translation, with only typos corrected ([errata](ERRATA.md), sections C and D). Source: `el/cretan-network-report-el.tex`. |
-| [`en/cretan-network-report-en.pdf`](en/cretan-network-report-en.pdf) | English translation, typeset in LaTeX. Greek names are transliterated to Latin script (ELOT 743: Κρήτη → Kriti, Ηράκλειο → Irakleio, Χανιά → Chania). The list of towns also gives each name in Greek, as in the clusters figure and in [`../data/`](../data). |
+| [`en/cretan-network-report-en.pdf`](en/cretan-network-report-en.pdf) | English translation, typeset in LaTeX. Greek names are transliterated to Latin script (ELOT 743: Ηράκλειο → Irakleio, Χανιά → Chania), except Κρήτη, which is given its English name, Crete. The list of towns also gives each name in Greek, as in the clusters figure and in [`../data/`](../data). |
 | [`en/translation-direct.md`](en/translation-direct.md) | Sentence-by-sentence translation that follows the original page by page, typos included. |
 | [`ERRATA.md`](ERRATA.md) | Known issues in the original: the number of links, gaps between the edge and distance lists, a Fortran bug, and typos. |
 | `en/*.tex`, `en/figures/`, `en/data/`, `en/code/` | LaTeX sources. The formulae, which were images in the original, are written in LaTeX. |
