@@ -5,7 +5,8 @@ Modelling the road network of Crete in the context of complex networks.
 In this project we've constructed the road network of the biggest Greek island, Crete, as a spatial graph and analyzed its statistical properties and its structure. Doing so we found by using different metrics which node is most important in the network. Our initial question and motivation was to see if the network could be optimized in order to provide faster transportation between the nodes. But this is left for a future study. The main question we attempted to answer was if the road network of Crete is random, and by random we meant with a structure or properties close to that of the Erdos-Renyi random network.
 
 ## Is the road network of Crete random?
-Only in its degree distribution; its structure is not random.
+Only in its degree distribution; its structure is not random. The 2006 report compared only degree
+distributions; the structural comparison below is new in this 2026 edition.
 
 * **Degrees: like a random network.** The degrees of the towns fit a Poisson distribution, as
   in an Erdos-Renyi network (chi-squared test, p = 0.43; variance/mean = 0.95). The 2006 report
