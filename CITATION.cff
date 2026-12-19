@@ -4,6 +4,14 @@ type: software
 title: "The Road Network of Crete"
 version: 1.0.0
 date-released: "2026-12-19"
+doi: 10.5281/zenodo.25370682
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25370682
+    description: "All versions on Zenodo; resolves to the latest one"
+  - type: doi
+    value: 10.5281/zenodo.25370683
+    description: "Version 1.0.0 on Zenodo"
 abstract: >-
   The road network of Crete modelled as a spatial graph of 68 towns, with an analysis of
   its degree distribution, centrality measures and community structure. The results are

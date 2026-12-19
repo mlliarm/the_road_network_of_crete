@@ -1,4 +1,6 @@
 # The Road Network of Crete
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25370682.svg)](https://doi.org/10.5281/zenodo.25370682)
+
 Modelling the road network of Crete in the context of complex networks.
 
 ## Abstract
@@ -74,3 +76,7 @@ under [CC BY 4.0](report/LICENSE), with the exceptions listed there.
 
 ## Citation
 See [`CITATION.cff`](CITATION.cff). GitHub shows it under "Cite this repository".
+
+The project is archived on Zenodo:
+- all versions (resolves to the latest): [10.5281/zenodo.25370682](https://doi.org/10.5281/zenodo.25370682)
+- version 1.0.0: [10.5281/zenodo.25370683](https://doi.org/10.5281/zenodo.25370683)
