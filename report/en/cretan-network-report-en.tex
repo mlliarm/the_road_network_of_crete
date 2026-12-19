@@ -1,6 +1,7 @@
 % English translation of "ΕΡΓΑΣΙΑ ΣΤΑ ΠΟΛΥΠΛΟΚΑ ΔΙΚΤΥΑ: Το οδικό δίκτυο της Κρήτης"
 % (Λιαρμακόπουλος Μιχαήλ, 2006). Greek proper names are transliterated to Latin script
-% with ELOT 743 (see tools/translit.py); the list of towns also gives them in Greek.
+% with ELOT 743 (see tools/translit.py), except Κρήτη, given its English name, Crete;
+% the list of towns also gives the names in Greek.
 % Compile with XeLaTeX:  xelatex cretan-network-report-en.tex  (twice)
 \documentclass[11pt,a4paper]{article}
 
@@ -56,7 +57,7 @@
 }
 
 \hypersetup{
-  pdftitle={Project in Complex Networks: The road network of Kriti},
+  pdftitle={Project in Complex Networks: The road network of Crete},
   pdfauthor={Liarmakopoulos Michail},
 }
 
@@ -68,7 +69,7 @@
 \vspace*{1.5cm}
 {\LARGE PROJECT IN COMPLEX NETWORKS:\par}
 \vspace{0.4cm}
-{\Large \underline{The road network of Kriti}\par}
+{\Large \underline{The road network of Crete}\par}
 \vspace{0.8cm}
 {\large\textit{Liarmakopoulos Michail}, \href{mailto:ph2566@edu.physics.uoc.gr}{\texttt{ph2566@edu.physics.uoc.gr}}\par}
 \vspace{0.4cm}
@@ -81,7 +82,7 @@ Professors: G.Neofotistos, G.Tsironis\par
 \tableofcontents
 \end{minipage}
 \vfill
-29.9.2006, Irakleio Kritis
+29.9.2006, Irakleio, Crete
 \end{titlepage}
 
 % ===================================================================== 1
@@ -96,7 +97,7 @@ and the comparison with some seemingly structured network (e.g.\ that of Patra),
 this adventure, which was the project.
 
 Next, we thought of stepping further out of the microscopic system called Irakleio and
-looking at the prefecture and, why not, the whole of Kriti, which is what we finally chose.
+looking at the prefecture and, why not, the whole of Crete, which is what we finally chose.
 
 The aim of the project was, from the very beginning, mysterious and obscure. There seemed
 to be no meaning in what we were doing, and consequently we oscillated between zero and one.
@@ -122,7 +123,7 @@ The criteria by which we separated the information that interested us from the i
 that was useless for this study were the following.
 
 \begin{itemize}
-  \item We extracted the data from the map «Kriti 1:200.000», Road Editions,
+  \item We extracted the data from the map «Crete 1:200.000», Road Editions,
         \url{http://www.road.gr/}
   \item We chose \textit{urban settlements} with more than 1000 inhabitants (the largest urban
         structures in my data source) \textit{as nodes} (nodes) and \textit{asphalt-paved roads}
@@ -143,7 +144,7 @@ seem to us as practical as we had hoped from the start. So we turned to the immo
 «pencil and paper».
 
 Our choice of the threshold on the size of the «towns» was based on the fact that we preferred
-to study the whole of Kriti approximately rather than a part of it in detail, and that is
+to study the whole of Crete approximately rather than a part of it in detail, and that is
 because, with the analogue database we had in our hands, this was the wiser choice. We also
 hope that the conclusions are not as inaccurate as they would have been had we also taken into
 account settlements with fewer than 1000 inhabitants (villages etc.).
@@ -157,7 +158,7 @@ possible\footnote{We did not take into account the share of drivers who are out 
 and are in no hurry.}\textsuperscript{,}\cref{ref:gastner}. So we reduced the links between
 towns whose road distances were greater than 50\,km.
 
-Besides, most towns on the northern and southern side of Kriti are joined by the national road
+Besides, most towns on the northern and southern side of Crete are joined by the national road
 network, as is also seen in \textit{figure~\ref{fig:national}}:
 
 \begin{figure}[htbp]
@@ -165,7 +166,7 @@ network, as is also seen in \textit{figure~\ref{fig:national}}:
   % The original Figure 1 was a Lonely Planet map, which cannot be redistributed.
   % This replacement is drawn from OpenStreetMap data by tools/crete_map.py.
   \includegraphics[width=\textwidth]{crete-main-towns.pdf}
-  \caption{The main towns and the national road network of Kriti.\\
+  \caption{The main towns and the national road network of Crete.\\
     Map data © \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}
     (ODbL), roads as of 2026. This map replaces the original Figure~1, a map by Lonely
     Planet that cannot be redistributed.}
@@ -181,7 +182,7 @@ choose the long but quality route.} The \textbf{optimum}, of course, is to choos
 quality routes, but if we kept only those, our network would be very poor in links.
 
 % ===================================================================== 3
-\section{The network of Kriti, and its characteristic quantities}
+\section{The network of Crete, and its characteristic quantities}
 
 \subsection{Nodes and links}
 
@@ -216,7 +217,7 @@ the degree distribution of a \textit{random network} (with linking probability e
 of a \textit{small world network} (with neighbourhood radius equal to 3 and rewiring
 probability 0.02) and with a \textit{preferential attachment network} (aka \textit{``Scale Free
 network''}, with number of new links per node equal to 3). It should be noted that all three
-networks mentioned above had a number of nodes equal to that of the road network of Kriti, and
+networks mentioned above had a number of nodes equal to that of the road network of Crete, and
 that they were created with the program \href{http://visone.info/}{visone}.
 
 Thus we obtained the following plots, which we will comment on below.
@@ -225,11 +226,11 @@ Thus we obtained the following plots, which we will comment on below.
   \centering
   \includegraphics[width=0.85\textwidth]{graph1-cumulative.png}
   \caption{Cumulative distribution of the degree of each node, for 4 networks: road network of
-    Kriti, Random, Small World, Power Law.}
+    Crete, Random, Small World, Power Law.}
   \label{plot:1}
 \end{plot}
 
-First of all, we observe that the distributions of the random network and of Kriti look fairly
+First of all, we observe that the distributions of the random network and of Crete look fairly
 similar in shape.
 
 We also see how the values of $P(k)$ vary in the small world network. The probability that
@@ -247,8 +248,8 @@ With a gaussian fit, what we said above is seen more clearly:
     \includegraphics[width=\linewidth]{graph2-crt-rnd.png}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.38\textwidth}
-    \caption{Cumulative distribution for the network of Kriti (pCRT) and the Erdos-Renyi
-      random network (pRND). Let it be noted that the network of Kriti «fits» the Poisson
+    \caption{Cumulative distribution for the network of Crete (pCRT) and the Erdos-Renyi
+      random network (pRND). Let it be noted that the network of Crete «fits» the Poisson
       distribution less well than the random network ($\chi^2 = 1.5\times10^{-4}$,
       $R^2=0.99737$ for the pCRT and $\chi^2 = 7.2\times10^{-5}$, $R^2=0.99888$ for the
       pRND).}
@@ -301,7 +302,7 @@ well as their analysis with \href{http://www.originlab.com/}{Origin\textcopyrigh
   \item \textit{Pagerank:}
     \[ PR(p_i) = \frac{1-d}{N} + d \sum_{p_j\in M(p_i)} \frac{PR(p_j)}{L(p_j)} \]
 \end{itemize}
-As well as the Hubs and degrees (of given vertex $v$) of the network of Kriti.
+As well as the Hubs and degrees (of given vertex $v$) of the network of Crete.
 
 Thus, with the help of \href{http://www.visone.info/}{visone}, we obtained the following:
 
@@ -349,17 +350,17 @@ Thus, with the help of \href{http://www.visone.info/}{visone}, we obtained the f
 \subsection{Clusters}
 
 We used the program \href{http://www.analytictech.com/downloaduc6.htm}{UCinet} and, with the
-Newman-Girvan algorithm, we divided the graph of the road network of Kriti into 4, 5 and 6
+Newman-Girvan algorithm, we divided the graph of the road network of Crete into 4, 5 and 6
 subgroups. We observed that for at least 4 clusters the network was somewhat reminiscent of the
-structure of Kriti by prefecture. So the question arose for us whether, and in which case, the
+structure of Crete by prefecture. So the question arose for us whether, and in which case, the
 clusters of the Newman-Girvan method divide our network in such a way that it corresponds to the
-subdivision of Kriti into prefectures. And, by extension, what the maximum agreement between
-the two ways of subdividing Kriti could be (prefectures vs.\ clusters by New-Gir).
+subdivision of Crete into prefectures. And, by extension, what the maximum agreement between
+the two ways of subdividing Crete could be (prefectures vs.\ clusters by New-Gir).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.64\textwidth]{clusters.png}
-  \caption{The network of Kriti divided into 4 clusters}
+  \caption{The network of Crete divided into 4 clusters}
   \label{fig:clusters}
 \end{figure}
 
@@ -367,7 +368,7 @@ the two ways of subdividing Kriti could be (prefectures vs.\ clusters by New-Gir
 \section{On the three networks RND, SMW, SF and centrality measures}
 
 We computed the above also for the following networks, in order to infer which nodes would be
-central in these cases and to see what would happen if the road network of Kriti had one of the
+central in these cases and to see what would happen if the road network of Crete had one of the
 following structures.
 \begin{itemize}
   \item Random network
@@ -377,7 +378,7 @@ following structures.
 It was more out of curiosity that we posed this question to ourselves, and now, a few days
 after the initial presentation, we recognise that it is not of major importance, so we do not
 present the results again here.\footnote{For the creation and export of the graphs of the
-Random, small world, preferential attachment networks and of the network of Kriti (see
+Random, small world, preferential attachment networks and of the network of Crete (see
 powerpoint) we used the software visone.}\textsuperscript{,}\footnote{The computations were
 done in Fortran77.}
 
@@ -390,7 +391,7 @@ were aiming for, so we too learned quite a lot from this project.
 First of all, we learned to pose the right questions, and then we approach their answer by
 making a few reasonable assumptions. On these we based our model.
 
-Next, we showed that the cumulative distribution of the network of Kriti tends to the Poisson
+Next, we showed that the cumulative distribution of the network of Crete tends to the Poisson
 distribution, with a small deviation, and we compared it with that of a random network.
 
 Furthermore, we verified the correct functioning of visone, about which we had doubts,
@@ -398,7 +399,7 @@ confirming the power law of scale free networks, in the case where $N=68$ and wi
 new links per node equal to 3.
 
 Then we computed the betweenness \& closeness centralities as well as the pagerank \& hubs of
-the network of Kriti. The fact that in our model Arkalochori had the largest Pagerank was not
+the network of Crete. The fact that in our model Arkalochori had the largest Pagerank was not
 something that caused us particular confusion, since we expected a large pagerank at one of the
 nodes of the prefecture of Irakleio, because of their dense connectivity.
 
