@@ -3,7 +3,7 @@ message: "If you use this software or its data, please cite it as below."
 type: software
 title: "The Road Network of Crete"
 version: 1.0.0
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 abstract: >-
   The road network of Crete modelled as a spatial graph of 68 towns, with an analysis of
   its degree distribution, centrality measures and community structure. The results are
